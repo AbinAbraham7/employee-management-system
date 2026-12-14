@@ -25,6 +25,11 @@ load_dotenv()
 # Initialize Flask
 app = Flask(__name__)
 
+# Health check endpoint
+@app.route('/health', methods=['GET'])
+def health():
+    return {"status": "UP"}, 200
+
 app.config["SECRET_KEY"] = os.getenv("SECRET_KEY")
 
 if not app.config["SECRET_KEY"]:
